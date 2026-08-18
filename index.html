@@ -193,6 +193,39 @@
   .sign{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.2rem;color:#7d7a68;max-width:34ch;line-height:1.55}
   .sign b{color:var(--clay);font-weight:500}
 
+  /* ── PACKING LIST ──────────────────────────────────── */
+  .pack{padding:13vh 7vw;background:radial-gradient(80% 50% at 50% 0%,#dfe3bd,transparent 55%),var(--paper-2)}
+  .pack .head{text-align:center;max-width:600px;margin:0 auto 3.4rem;display:flex;flex-direction:column;align-items:center;gap:1.3rem}
+  .pack .eyebrow{color:var(--fern)}
+  .pack h3{font-family:'Fraunces',Georgia,serif;font-weight:330;font-size:var(--step-2);line-height:.96;letter-spacing:-.02em}
+  .pack h3 em{font-style:italic;color:var(--clay)}
+  .pack .note{font-family:'Fraunces',Georgia,serif;font-style:italic;color:#8a7a55;font-size:1.05rem;max-width:38ch}
+  .packlist{max-width:460px;margin:0 auto;list-style:none;display:flex;flex-direction:column;gap:0}
+  .packlist li{padding:1.15rem .2rem;border-top:1px solid #0000001f;font-size:1.14rem;line-height:1.4;color:#3f4738}
+  .packlist li:last-child{border-bottom:1px solid #0000001f}
+  .pack .handled{max-width:460px;margin:2.4rem auto 0;text-align:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.12rem;line-height:1.55;color:#6f7a5c}
+  .pack .handled b{color:var(--clay);font-style:normal;font-weight:500}
+
+  /* ── THE LOCK ──────────────────────────────────────── */
+  .locked{position:relative;overflow:hidden;min-height:78svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12vh 7vw;gap:0;color:#f4efe2;background:linear-gradient(180deg,#1a2a1c,#26331f 60%,#1a2a1c)}
+  .locked::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E")}
+  .locked>*{position:relative;z-index:1}
+  .locked .eyebrow{color:var(--brass);margin-bottom:2rem}
+  .locked h3{font-family:'Fraunces',Georgia,serif;font-weight:330;font-size:clamp(2.2rem,7.5vw,3.8rem);line-height:1.04;letter-spacing:-.02em;max-width:15ch;margin-bottom:1.5rem}
+  .locked h3 em{font-style:italic;color:var(--brass)}
+  .locked p{font-size:clamp(1rem,3.6vw,1.12rem);line-height:1.65;max-width:44ch;opacity:.9;margin-bottom:2.8rem}
+  .lockcd{display:flex;gap:clamp(.9rem,4vw,2.2rem);margin-bottom:1.4rem}
+  .lockcd div{display:flex;flex-direction:column;align-items:center;min-width:54px}
+  .lockcd b{font-family:'Fraunces',Georgia,serif;font-weight:340;font-size:clamp(1.9rem,7vw,3rem);line-height:1;color:var(--brass);font-variant-numeric:tabular-nums}
+  .lockcd small{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;opacity:.55;margin-top:.5rem}
+  .locked .seal{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--brass);opacity:.8}
+
+  /* the plan stays sealed until the countdown runs out */
+  .plan{display:none}
+  body.open .plan{display:block}
+  body.open .locked{display:none}
+  body.open .intro .cue{display:none}
+
   @media(max-width:880px){.cards{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){
     .ghost{top:6vh}
@@ -223,8 +256,42 @@
       <div class="cd-unit"><span class="cd-num" id="cd-s">–</span><span class="cd-lab">secs</span></div>
     </div>
     <div class="cd-tag" id="cd-tag">until I come get you</div>
-    <div class="cue">scroll — here's the whole thing ↓</div>
+    <div class="cue">scroll — here's all you have to do ↓</div>
   </section>
+
+  <!-- PACKING LIST -->
+  <section class="pack">
+    <div class="head">
+      <div class="eyebrow">your entire job</div>
+      <h3>What to <em>bring</em></h3>
+    </div>
+    <ul class="packlist">
+      <li>A swimsuit</li>
+      <li>Something you'd wear out</li>
+      <li>Shoes you don't mind soaking</li>
+      <li>Shoes you can walk in</li>
+      <li>A jacket</li>
+      <li>Sunglasses and a hat</li>
+      <li>Your face stuff, and whatever you sleep in</li>
+    </ul>
+    <p class="handled"><b>That's it.</b> I have everything else.</p>
+  </section>
+
+  <!-- THE LOCK -->
+  <section class="locked">
+    <span class="eyebrow">everything else</span>
+    <h3>The rest opens <em>when I pull up.</em></h3>
+    <p>It's all booked. You'll see it when you see it.</p>
+    <div class="lockcd">
+      <div><b id="lk-d">–</b><small>days</small></div>
+      <div><b id="lk-h">–</b><small>hours</small></div>
+      <div><b id="lk-m">–</b><small>mins</small></div>
+      <div><b id="lk-s">–</b><small>secs</small></div>
+    </div>
+    
+  </section>
+
+  <div class="plan">
 
   <!-- POSTCARD -->
   <section class="place reveal">
@@ -374,6 +441,8 @@
     <p class="sign">You said you just wanted to turn your brain off. So that's the whole plan. Happy birthday, baby. — <b>R</b></p>
   </section>
 
+  </div><!-- /.plan -->
+
 <script>
   // ── Treeline: generated rather than hand-drawn, so the ridge reads irregular ──
   (function(){
@@ -411,9 +480,32 @@
     svg.appendChild(g);
   })();
 
+  // ── Reveal on scroll ──
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: .15 });
+  function watchReveals(){
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }
+
   // ── Countdown to pickup: Fri Aug 21, 2026, 2:00pm Pacific ──
+  // Until it runs out she sees the packing list only. Then the plan opens.
   var target = new Date('2026-08-21T14:00:00-07:00').getTime();
+  // Ryan's preview key, so he can check the page before Friday: add #unlock to the URL
+  var forced = /unlock/.test(location.hash) || /unlock/.test(location.search);
+  var opened = false;
+
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function set(id, val){ var el = document.getElementById(id); if(el) el.textContent = val; }
+
+  function openPlan(){
+    if(opened) return;
+    opened = true;
+    document.body.classList.add('open');
+    // .plan was display:none, so its reveals were never observed — pick them up now
+    requestAnimationFrame(watchReveals);
+  }
+
   function tick(){
     var diff = target - Date.now();
     var d, h, m, s;
@@ -424,21 +516,19 @@
       m = Math.floor(diff % 3600000 / 60000);
       s = Math.floor(diff % 60000 / 1000);
     }
-    document.getElementById('cd-d').textContent = d;
-    document.getElementById('cd-h').textContent = pad(h);
-    document.getElementById('cd-m').textContent = pad(m);
-    document.getElementById('cd-s').textContent = pad(s);
-    document.getElementById('cd-mini').textContent = d;
-    if(diff <= 0){ document.getElementById('cd-tag').textContent = "we're here 🌲"; }
+    set('cd-d', d);   set('cd-h', pad(h)); set('cd-m', pad(m)); set('cd-s', pad(s));
+    set('lk-d', d);   set('lk-h', pad(h)); set('lk-m', pad(m)); set('lk-s', pad(s));
+    set('cd-mini', d);
+    if(diff <= 0){
+      set('cd-tag', "we're here 🌲");
+      openPlan();
+    }
   }
+
+  if(forced) openPlan();
   tick();
   setInterval(tick, 1000);
-
-  // ── Reveal on scroll ──
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  watchReveals();
 </script>
 </body>
 </html>
