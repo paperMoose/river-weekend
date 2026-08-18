@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌲%3C/text%3E%3C/svg%3E">
+<title>Two Nights on the River</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#efe7d6;
+    --paper-2:#e7dfcb;
+    --ink:#1b2217;
+    --ink-soft:#4a5341;
+    --moss:#4a6b4a;
+    --fern:#7b8a63;
+    --gold:#c8913c;
+    --brass:#e8c489;
+    --clay:#af5f39;
+    --night:#161d14;
+    --rule:#0000001a;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --step-0:1.02rem;
+    --step-1:clamp(1.2rem,4.4vw,1.7rem);
+    --step-2:clamp(2.4rem,8vw,4rem);
+    --step-3:clamp(2.6rem,9vw,4.6rem);
+    --step-4:clamp(2.8rem,11vw,6.6rem);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Jost','Avenir Next',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+    font-weight:300;
+  }
+  /* paper grain over the whole page */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  h1,h2,h3,h4{text-wrap:balance}
+  .eyebrow{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;font-weight:400}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:2px}
+
+  /* ── INTRO ─────────────────────────────────────────── */
+  .intro{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:8vh 7vw;gap:0;position:relative;
+    background:
+      radial-gradient(120% 80% at 50% -10%,#cfd9ae66,transparent 60%),
+      radial-gradient(90% 60% at 50% 120%,#a8bb9744,transparent 60%),
+      var(--paper);
+  }
+  .intro .eyebrow{color:var(--fern);margin-bottom:2.2rem;opacity:0;animation:rise 1.1s var(--ease) .2s forwards}
+  .intro h1{font-family:'Fraunces',Georgia,serif;font-weight:340;line-height:.98;font-size:var(--step-4);letter-spacing:-.02em}
+  .intro h1 .l{display:block;opacity:0;animation:rise 1.2s var(--ease) forwards}
+  .intro h1 .l:nth-child(1){animation-delay:.35s}
+  .intro h1 .l:nth-child(2){animation-delay:.5s}
+  .intro h1 .l:nth-child(3){animation-delay:.65s}
+  .intro h1 em{font-style:italic;color:var(--moss)}
+  .intro .dates{margin-top:2.2rem;font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;color:#7d7a68;opacity:0;animation:rise 1.1s var(--ease) .9s forwards}
+  .countdown{margin-top:3rem;display:flex;gap:clamp(.8rem,4vw,2.4rem);opacity:0;animation:rise 1.1s var(--ease) 1.05s forwards}
+  .cd-unit{display:flex;flex-direction:column;align-items:center;min-width:58px}
+  .cd-num{font-family:'Fraunces',Georgia,serif;font-weight:340;font-size:clamp(2.4rem,9vw,4.2rem);line-height:1;color:var(--moss);font-variant-numeric:tabular-nums}
+  .cd-lab{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8d8b74;margin-top:.6rem}
+  .cd-tag{margin-top:1.6rem;font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--fern);font-size:1.05rem;opacity:0;animation:rise 1.1s var(--ease) 1.2s forwards}
+  .intro .cue{margin-top:4vh;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.1rem;color:var(--fern);opacity:0;animation:rise 1.1s var(--ease) 1.35s forwards,float 3s ease-in-out 2.2s infinite}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ── POSTCARD ──────────────────────────────────────── */
+  .place{
+    min-height:100svh;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 8vh;
+    --c-text:#f4efe2;--c-acc:var(--brass);--c-rule:#ffffff33;
+  }
+  .sky{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#1b2a1a 0%,#2e402a 26%,#5a6a3c 48%,#a6823e 72%,#d7a65b 100%)}
+  .sun{
+    position:absolute;width:210px;height:210px;top:30vh;left:50%;transform:translateX(-50%);
+    border-radius:50%;background:radial-gradient(circle,#fdefc9,#f2c473 55%,#e0a355 100%);
+    box-shadow:0 0 130px 55px #e0a35555;animation:bob 9s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-14px)}}
+  .water{position:absolute;left:0;right:0;bottom:0;height:26vh;z-index:3;background:linear-gradient(180deg,#c99a55 0%,#7d7f4e 40%,#3a4936 100%);opacity:.92}
+  .water::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;width:130px;height:100%;background:linear-gradient(180deg,#fbe6b880,transparent);filter:blur(9px)}
+  .silhouette{position:absolute;left:0;right:0;width:100%;display:block}
+  .ridge{bottom:26vh;z-index:1}
+  .trees{bottom:21vh;z-index:2}
+  .ghost{position:absolute;z-index:4;top:8vh;right:5vw;font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(3.4rem,14vw,9rem);color:#f4efe2;opacity:.13;line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .place .inner{position:relative;z-index:5;padding:0 7vw;max-width:760px;color:var(--c-text)}
+  .place .tag{color:var(--c-acc);margin-bottom:1.4rem;display:flex;align-items:center;gap:1rem}
+  .place .tag::after{content:"";height:1px;width:46px;background:var(--c-acc);opacity:.6}
+  .place h2{font-family:'Fraunces',Georgia,serif;font-weight:330;line-height:.9;letter-spacing:-.02em;font-size:clamp(3rem,11vw,6.4rem);margin-bottom:.5rem}
+  .place h2 em{font-style:italic}
+  .place .sub{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:var(--step-1);color:var(--c-acc);margin-bottom:2.4rem;font-weight:340}
+  .moments{list-style:none;display:flex;flex-direction:column;gap:1.05rem;margin-bottom:2.4rem}
+  .moments li{display:flex;gap:1rem;align-items:flex-start;font-size:clamp(1rem,3.6vw,1.12rem);line-height:1.45;max-width:46ch;opacity:.94}
+  .moments .ic{flex:0 0 auto;width:26px;height:26px;margin-top:1px;color:var(--c-acc)}
+  .teaser{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--c-acc);border-top:1px solid var(--c-rule);padding-top:1.5rem;max-width:44ch}
+
+  .reveal>*{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in>*{opacity:1;transform:none}
+  .reveal.in h2{transition-delay:.13s}
+  .reveal.in .sub{transition-delay:.22s}
+  .reveal.in .moments{transition-delay:.3s}
+  .reveal.in .teaser{transition-delay:.42s}
+
+  /* ── THE MANOR ─────────────────────────────────────── */
+  .hotel{position:relative;padding:14vh 6vw 10vh;background:radial-gradient(90% 50% at 50% 0%,#dbe0b8,transparent 55%),var(--paper-2)}
+  .hotel .head{text-align:center;max-width:720px;margin:0 auto 4rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+  .hotel .eyebrow{color:var(--fern)}
+  .hotel h3{font-family:'Fraunces',Georgia,serif;font-weight:330;font-size:var(--step-3);line-height:.95;letter-spacing:-.02em}
+  .hotel h3 em{font-style:italic;color:var(--clay)}
+  .hotel .lead{font-size:clamp(1.02rem,3.6vw,1.18rem);line-height:1.65;color:var(--ink-soft);max-width:62ch}
+  .pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+  .pill{font-size:.74rem;letter-spacing:.04em;padding:.4rem .85rem;border-radius:999px;background:#e0e2c4;color:#5d6b4a;border:1px solid #cfd3ae}
+  .pill.hot{background:#eddcc4;color:#a3572f;border-color:#e0c5a4}
+  .cards{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .card{position:relative;border-radius:18px;overflow:hidden;padding:1.7rem 1.5rem 1.6rem;min-height:212px;display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;color:#f4efe2;box-shadow:0 16px 38px -24px #3a4a3288}
+  .card::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+  .card.c1{background:linear-gradient(160deg,#3f5539,#25331f)}
+  .card.c2{background:linear-gradient(160deg,#6d5a3a,#3a3122)}
+  .card.c3{background:linear-gradient(160deg,#4a5f63,#26383b)}
+  .card.c4{background:linear-gradient(160deg,#7a5340,#3b2a22)}
+  .card.c5{background:linear-gradient(160deg,#55603a,#2c3320)}
+  .card.c6{background:linear-gradient(160deg,#5d4a5c,#2e2531)}
+  .card .ci{position:relative;z-index:2;width:30px;height:30px;color:var(--brass);margin-bottom:auto}
+  .card h4{position:relative;z-index:2;font-family:'Fraunces',Georgia,serif;font-weight:430;font-size:1.42rem;line-height:1.05}
+  .card p{position:relative;z-index:2;font-size:.95rem;line-height:1.45;opacity:.9;max-width:32ch}
+  .card .near{position:relative;z-index:2;align-self:flex-start;margin-top:.4rem;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;background:#ffffff1f;border:1px solid #ffffff33;padding:.28rem .6rem;border-radius:999px}
+  .hotel.reveal.in .card{animation:pop .7s var(--ease) both}
+  .hotel.reveal.in .card:nth-child(2){animation-delay:.08s}
+  .hotel.reveal.in .card:nth-child(3){animation-delay:.16s}
+  .hotel.reveal.in .card:nth-child(4){animation-delay:.24s}
+  .hotel.reveal.in .card:nth-child(5){animation-delay:.32s}
+  .hotel.reveal.in .card:nth-child(6){animation-delay:.4s}
+  @keyframes pop{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* ── THE DAYS ──────────────────────────────────────── */
+  .detail{position:relative;padding:14vh 7vw;overflow:hidden;color:#f4efe2;--c-acc:var(--brass);--c-rule:#ffffff2e;background:linear-gradient(180deg,#1a2a1c,#26331f 58%,#3c4325)}
+  .detail::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E")}
+  .detail .eyebrow{color:var(--c-acc);margin-bottom:3.4rem;display:flex;align-items:center;gap:1rem;position:relative;z-index:1}
+  .detail .eyebrow::before{content:"";height:1px;width:40px;background:var(--c-acc);opacity:.5}
+  .days{max-width:780px;margin:0 auto;position:relative;z-index:1}
+  .day{display:grid;grid-template-columns:clamp(6.5rem,22vw,10.5rem) 1fr;gap:clamp(1.2rem,4vw,2.6rem);align-items:baseline;padding:1.9rem 0;border-top:1px solid var(--c-rule)}
+  .day:last-child{border-bottom:1px solid var(--c-rule)}
+  .day .d{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:360;font-size:clamp(1.4rem,5vw,2rem);color:var(--c-acc);letter-spacing:.02em}
+  .day .d small{display:block;font-family:'Jost',sans-serif;font-style:normal;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-top:.35rem}
+  .day .p{font-size:clamp(1rem,3.6vw,1.12rem);line-height:1.6;opacity:.94;max-width:52ch}
+  .day .p b{font-weight:500}
+
+  /* ── SATURDAY ──────────────────────────────────────── */
+  .hour-sec{padding:13vh 7vw;background:radial-gradient(80% 50% at 50% 0%,#dfe3bd,transparent 55%),#ebe4d3}
+  .hour-sec .head{text-align:center;max-width:680px;margin:0 auto 3.6rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+  .hour-sec .eyebrow{color:var(--fern)}
+  .hour-sec h3{font-family:'Fraunces',Georgia,serif;font-weight:330;font-size:var(--step-2);line-height:.96;letter-spacing:-.02em}
+  .hour-sec h3 em{font-style:italic;color:var(--clay)}
+  .hour-sec .note{font-family:'Fraunces',Georgia,serif;font-style:italic;color:#8a7a55;font-size:1.05rem;max-width:40ch}
+  .hours{max-width:620px;margin:0 auto;list-style:none;position:relative;padding-left:1.6rem}
+  /* the rail tracks the sun: morning green → afternoon gold → speakeasy dark */
+  .hours::before{content:"";position:absolute;left:4px;top:.7rem;bottom:.7rem;width:1px;background:linear-gradient(180deg,#8fa06f 0%,#b6a05c 38%,#c8913c 60%,#9c6a3c 80%,#3b3527 100%)}
+  .hours li{position:relative;padding:.95rem 0 .95rem .4rem;display:grid;grid-template-columns:5.6rem 1fr;gap:1rem;align-items:baseline}
+  .hours li::before{content:"";position:absolute;left:-1.6rem;top:1.35rem;width:9px;height:9px;border-radius:50%;background:#a9b487;border:2px solid #ebe4d3}
+  .hours li.key::before{width:11px;height:11px;left:-1.67rem;background:var(--clay)}
+  .hours li.dusk::before{background:#6d5a3a}
+  .hours .t{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.02rem;color:#8a7a55;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hours .w{font-size:var(--step-0);line-height:1.5;color:#3f4738}
+  .hours .w b{font-weight:500;color:var(--ink)}
+
+  /* ── TABLE ─────────────────────────────────────────── */
+  .table-sec{padding:13vh 7vw;background:linear-gradient(180deg,#3c4325,#26331f)}
+  .table{max-width:780px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;color:#f4efe2}
+  .table .eyebrow{color:var(--brass);margin-bottom:1.2rem;display:block;font-size:.68rem;letter-spacing:.34em}
+  .table ul{list-style:none;display:flex;flex-direction:column;gap:.95rem}
+  .table li{line-height:1.35}
+  .table li b{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:440;font-size:1.08rem}
+  .table li span{display:block;font-size:.82rem;opacity:.62;margin-top:.14rem}
+
+  /* ── CLOSING ───────────────────────────────────────── */
+  .choose{min-height:80svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12vh 7vw;gap:0;background:radial-gradient(80% 50% at 50% 100%,#a8bb9744,transparent 60%),var(--paper)}
+  .choose .eyebrow{color:var(--fern);margin-bottom:2rem}
+  .choose h3{font-family:'Fraunces',Georgia,serif;font-weight:330;font-style:italic;font-size:clamp(2.4rem,8.5vw,4.4rem);line-height:1.02;letter-spacing:-.02em;max-width:16ch;margin-bottom:1.6rem}
+  .choose h3 em{color:var(--clay);font-style:normal}
+  .choose .mini-cd{font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--fern);font-size:1.25rem;margin-bottom:2.4rem}
+  .choose .mini-cd b{color:var(--clay);font-weight:500;font-style:normal;font-variant-numeric:tabular-nums}
+  .sign{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.2rem;color:#7d7a68;max-width:34ch;line-height:1.55}
+  .sign b{color:var(--clay);font-weight:500}
+
+  @media(max-width:880px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){
+    .ghost{top:6vh}
+    .table{grid-template-columns:1fr;gap:2.4rem}
+    .day{grid-template-columns:1fr;gap:.45rem}
+    .cards{grid-template-columns:1fr}
+    .hours li{grid-template-columns:1fr;gap:.15rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal>*{opacity:1;transform:none}
+    .hotel.reveal.in .card{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <span class="eyebrow">a note from ryan</span>
+    <h1><span class="l">It's booked.</span><span class="l">Two nights on</span><span class="l">the <em>river.</em></span></h1>
+    <div class="dates">russian river · august 21–23</div>
+    <div class="countdown" id="cd">
+      <div class="cd-unit"><span class="cd-num" id="cd-d">–</span><span class="cd-lab">days</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-h">–</span><span class="cd-lab">hours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-m">–</span><span class="cd-lab">mins</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-s">–</span><span class="cd-lab">secs</span></div>
+    </div>
+    <div class="cd-tag" id="cd-tag">until I come get you</div>
+    <div class="cue">scroll — here's the whole thing ↓</div>
+  </section>
+
+  <!-- POSTCARD -->
+  <section class="place reveal">
+    <div class="sky"><div class="sun"></div></div>
+    <div class="ghost">23</div>
+    <svg class="silhouette ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#2b3a24" d="M0,200 L0,120 C150,86 280,104 420,120 C560,136 690,142 840,124 C980,108 1180,74 1440,102 L1440,200 Z"/>
+    </svg>
+    <svg class="silhouette trees" id="treeline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="water"></div>
+    <div class="inner">
+      <div class="tag eyebrow">Monte Rio · Sonoma County</div>
+      <h2>The <em>River</em></h2>
+      <div class="sub">redwoods, slow water, nowhere to be</div>
+      <ul class="moments">
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0M4 12l8-8 8 8M8 12v-2"/></svg>
+          A canoe pulled off the sand three minutes from our door, and a whole morning to go nowhere in it.
+        </li>
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 14h16M6 14v-2a6 6 0 0 1 12 0v2M5 20h14M9 6V4M12 6V3M15 6V4"/></svg>
+          Two hours in the pool and the hot tub, then massages side by side.
+        </li>
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 18V5l10-2v13M9 9l10-2"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+          The best table in town, then live jazz downstairs, then a fire.
+        </li>
+      </ul>
+      <p class="teaser">and the place I found is a little strange in the best way ↓</p>
+    </div>
+  </section>
+
+  <!-- THE MANOR -->
+  <section class="hotel reveal">
+    <div class="head">
+      <div class="eyebrow">where we're staying</div>
+      <h3>Boho <em>Manor</em></h3>
+      <p class="lead">An old river lodge in Monte Rio, redone as a Gatsby-era hideaway. Redwoods out the back, the water right out the front, and downstairs there's a piano lounge and a thirty-seat speakeasy with live jazz on Saturday nights. The beach where they keep the boats is a three-minute walk down River Boulevard. We are ten minutes from town and about a hundred years from your inbox.</p>
+      <div class="pills"><span class="pill hot">on the river</span><span class="pill hot">live jazz saturday</span><span class="pill">speakeasy</span><span class="pill">🔥 outdoor fireplace</span><span class="pill">🌲 redwoods</span><span class="pill">🛶 boats down the block</span></div>
+    </div>
+    <div class="cards">
+      <article class="card c1">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 2l4 8h-3l4 8H7l4-8H8z"/><path d="M12 18v4"/></svg>
+        <h4>The redwoods</h4>
+        <p>Armstrong Grove is fifteen minutes away. Trees that were already old when California was an idea.</p>
+        <span class="near">sunday morning</span>
+      </article>
+      <article class="card c2">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 12h18l-2-4H5z"/></svg>
+        <h4>The water</h4>
+        <p>The summer dam turns this stretch into a lake. We paddle up as far as you feel like and drift back down.</p>
+        <span class="near">saturday 11am</span>
+      </article>
+      <article class="card c3">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 13h16M6 13v-2a6 6 0 0 1 12 0v2M5 19h14"/><path d="M9 5V3M12 5V2M15 5V3"/></svg>
+        <h4>The spa</h4>
+        <p>The saline pool and the hot tub at boon for as long as we want, then side by side for an hour.</p>
+        <span class="near">saturday 2pm</span>
+      </article>
+      <article class="card c4">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 18V5l10-2v13M9 9l10-2"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+        <h4>The jazz</h4>
+        <p>A thirty-seat room downstairs, one set a night, and nowhere to walk to afterward but our own door.</p>
+        <span class="near">saturday 9pm</span>
+      </article>
+      <article class="card c5">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 3v8a4 4 0 0 0 8 0V3M10 15v6M17 3c2 2 2 6 0 8v10"/></svg>
+        <h4>Dinner in town</h4>
+        <p>Guerneville is ten minutes. Al pastor ribs and grilled pineapple one night, the best bistro on Main the next.</p>
+        <span class="near">both nights</span>
+      </article>
+      <article class="card c6">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 22c4 0 6-3 6-6 0-4-4-5-3-9-3 1-5 3-5 6 0-1-1-2-2-3-1 2-2 4-2 6 0 3 2 6 6 6z"/></svg>
+        <h4>The fire</h4>
+        <p>Outdoor fireplace, a bottle of something big and spicy, and no reason to go inside.</p>
+        <span class="near">both nights</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- THE DAYS -->
+  <section class="detail reveal">
+    <div class="eyebrow">the days</div>
+    <div class="days">
+      <div class="day">
+        <div class="d">Friday<small>aug 21</small></div>
+        <div class="p">I come get you around two and I drive. We're checked in by three thirty, and then the afternoon is just the sun deck and the water. Dinner in <b>Guerneville</b> — the ribs place — then the fire until we're done with it.</div>
+      </div>
+      <div class="day">
+        <div class="d">Saturday<small>aug 22 · your birthday</small></div>
+        <div class="p">Coffee, slow. Then we walk down to the beach and take a boat out for as long as you want it. <b>Pool, hot tub, massages.</b> Dinner at the best room in town, <b>jazz downstairs</b> at nine, and a fire after. You don't plan a single thing.</div>
+      </div>
+      <div class="day">
+        <div class="d">Sunday<small>aug 23</small></div>
+        <div class="p">No alarm. We walk the <b>old-growth grove</b> on the way out, have lunch on a bluff where the river runs into the ocean, then take the <b>coast road</b> home the long way, because there's no reason not to.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SATURDAY -->
+  <section class="hour-sec reveal">
+    <div class="head">
+      <div class="eyebrow">saturday, in full</div>
+      <h3>your <em>twenty-third</em></h3>
+      <p class="note">The only decision you have to make all day is when you've had enough of the river.</p>
+    </div>
+    <ul class="hours">
+      <li><span class="t">9:30</span><span class="w">Coffee from downstairs. Nowhere to be.</span></li>
+      <li class="key"><span class="t">11:00</span><span class="w"><b>Down to the beach for a boat.</b> Cooler, speaker, sunscreen. We paddle up the flat water and drift back whenever you say.</span></li>
+      <li><span class="t">1:00</span><span class="w">Back to the room. Shower, reset, something cold.</span></li>
+      <li class="key"><span class="t">2:00</span><span class="w"><b>Pool and hot tub</b> at boon.</span></li>
+      <li class="key"><span class="t">4:00</span><span class="w"><b>Massages, side by side.</b> An hour.</span></li>
+      <li><span class="t">5:15</span><span class="w">Nothing at all. The deck, the light, whatever you want to wear.</span></li>
+      <li class="key"><span class="t">7:00</span><span class="w"><b>Dinner at boon eat + drink.</b> Small room on Main Street, and the best food for thirty miles.</span></li>
+      <li class="key dusk"><span class="t">9:00</span><span class="w"><b>Live jazz</b> downstairs in the speakeasy. Thirty seats, one set.</span></li>
+      <li class="dusk"><span class="t">after</span><span class="w">The fire, and the bottle I've been saving for it. Nothing after that.</span></li>
+    </ul>
+  </section>
+
+  <!-- TABLE -->
+  <section class="table-sec reveal">
+    <div class="table">
+      <div>
+        <span class="eyebrow">to eat</span>
+        <ul>
+          <li><b>Three Cultures Kitchen</b><span>al pastor baby back ribs, grilled pineapple · friday</span></li>
+          <li><b>boon eat + drink</b><span>the best room in Guerneville · saturday</span></li>
+          <li><b>River's End</b><span>lunch on the bluff where the river meets the ocean · sunday</span></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">to drink</span>
+        <ul>
+          <li><b>Ridge Lytton Springs</b><span>old-vine zin and petite sirah, saved for the fire</span></li>
+          <li><b>The Boho Club</b><span>the speakeasy downstairs, jazz on saturday</span></li>
+          <li><b>El Barrio</b><span>mezcal on Main Street, if we want one more</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="choose">
+    <span class="eyebrow">so</span>
+    <h3>the river. august 21–23. <em>it's all booked.</em></h3>
+    <p class="mini-cd"><b id="cd-mini">–</b> days until I come get you</p>
+    <p class="sign">You said you just wanted to turn your brain off. So that's the whole plan. Happy birthday, baby. — <b>R</b></p>
+  </section>
+
+<script>
+  // ── Treeline: generated rather than hand-drawn, so the ridge reads irregular ──
+  (function(){
+    var svg = document.getElementById('treeline');
+    if(!svg) return;
+    var ns = 'http://www.w3.org/2000/svg';
+    var g = document.createElementNS(ns,'g');
+    g.setAttribute('fill','#16210f');
+    // deterministic pseudo-random so the skyline is the same every visit
+    var seed = 8675309;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var x = 20;
+    while(x < 1440){
+      var h = 120 + rnd() * 150;          // tree height
+      var w = 26 + rnd() * 26;            // half-width at the base
+      var trunk = 5 + rnd() * 4;
+      var base = 260, top = base - h;
+      var t1 = base - h * 0.34, t2 = base - h * 0.63;
+      var d = 'M' + (x - trunk) + ',' + base +
+              ' L' + (x - trunk) + ',' + t1 +
+              ' L' + (x - w) + ',' + t1 +
+              ' L' + (x - w * 0.66) + ',' + t2 +
+              ' L' + (x - w * 0.9) + ',' + t2 +
+              ' L' + x + ',' + top +
+              ' L' + (x + w * 0.9) + ',' + t2 +
+              ' L' + (x + w * 0.66) + ',' + t2 +
+              ' L' + (x + w) + ',' + t1 +
+              ' L' + (x + trunk) + ',' + t1 +
+              ' L' + (x + trunk) + ',' + base + ' Z';
+      var p = document.createElementNS(ns,'path');
+      p.setAttribute('d', d);
+      g.appendChild(p);
+      x += w * 1.5 + rnd() * 60;
+    }
+    svg.appendChild(g);
+  })();
+
+  // ── Countdown to pickup: Fri Aug 21, 2026, 2:00pm Pacific ──
+  var target = new Date('2026-08-21T14:00:00-07:00').getTime();
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var diff = target - Date.now();
+    var d, h, m, s;
+    if(diff <= 0){ d = h = m = s = 0; }
+    else{
+      d = Math.floor(diff / 86400000);
+      h = Math.floor(diff % 86400000 / 3600000);
+      m = Math.floor(diff % 3600000 / 60000);
+      s = Math.floor(diff % 60000 / 1000);
+    }
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+    document.getElementById('cd-mini').textContent = d;
+    if(diff <= 0){ document.getElementById('cd-tag').textContent = "we're here 🌲"; }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ── Reveal on scroll ──
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
